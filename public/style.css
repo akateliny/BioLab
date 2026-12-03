@@ -1,0 +1,31 @@
+:root{--bg:#edf5f3;--card:#fff;--ink:#12343b;--muted:#4e6b70;--line:#cadcda;--teal:#177a74;--soft:#d8eeeb;--good:#1d7f49;--bad:#b63a26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe UI,Roboto,sans-serif;line-height:1.55}
+header{max-width:960px;margin:0 auto;padding:14px 20px}
+.logo{background:none;border:0;font-size:1.5rem;font-weight:800;cursor:pointer;color:var(--ink)}
+main{max-width:960px;margin:0 auto;padding:0 20px 40px}
+h1{font-size:clamp(2.4rem,7vw,4rem);margin:0 0 .2em}
+h2{margin:1.4em 0 .5em}
+.sub{color:var(--teal);font-weight:600;font-size:1.2rem}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.btn{font:inherit;font-weight:600;padding:10px 18px;border-radius:12px;border:1.5px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:12px 14px;margin-bottom:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.opt.sel{border-color:var(--teal);background:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:600}
+.beakers{display:flex;justify-content:space-around;gap:10px;margin:10px 0 18px}
+.bk{text-align:center;font-size:.9rem}
+.glass{position:relative;width:90px;height:130px;margin:0 auto 6px;border:4px solid #2a4b52;border-top:0;border-radius:0 0 14px 14px;overflow:hidden;background:#fff}
+.agua{position:absolute;bottom:0;left:0;right:0;background:#9fd3ee;transition:height .8s}
+.bat{position:absolute;left:50%;width:46px;height:32px;margin-left:-23px;background:#d6a96b;border:2px solid #9c6e38;border-radius:50% 45% 50% 48%;transition:bottom .8s,transform 4s linear}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.barra{height:14px;background:#e3ecea;border-radius:8px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--teal);transition:width 4s linear}
+.ok{color:var(--good);font-weight:600}.erro{color:var(--bad);font-weight:600}
+.score{display:grid;grid-template-columns:100px 1fr 40px;gap:10px;align-items:center;margin:10px 0}
