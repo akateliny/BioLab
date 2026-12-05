@@ -3,11 +3,11 @@ const router = require('express').Router();
 const pool = require('../db');
 const seguro = require('./util');
 
-const EXPERIMENTO = 'osmose'; // por enquanto só existe um
+const BASE = 0
 const tipoValido = t => t === 'inicial' || t === 'final';
 const buscar = async tipo => (await pool.query(
-  'SELECT texto, opcoes, correta, explicacao FROM perguntas WHERE experimento_id = $1 AND tipo = $2 ORDER BY ordem',
-  [EXPERIMENTO, tipo])).rows;
+  'SELECT pergunta, opcoes, resposta_correta, explicacao FROM perguntas WHERE quiz = $1 ORDER BY ordem, id',
+  [tipo])).rows;
 
 // Perguntas (sem a resposta certa)
 router.get('/:tipo', seguro(async (req, res) => {
@@ -22,12 +22,10 @@ router.post('/:tipo/corrigir', seguro(async (req, res) => {
   const respostas = req.body.respostas;
   if (!Array.isArray(respostas)) return res.status(400).json({ erro: 'Envie a lista "respostas"' });
   const perguntas = await buscar(req.params.tipo);
-  const detalhes = perguntas.map((p, i) => ({
-    pergunta: p.texto,
-    acertou: respostas[i] === p.correta,
-    correta: p.opcoes[p.correta],
-    explicacao: p.explicacao
-  }));
+  const detalhes = perguntas.map((p, i) => {
+    const certa = p.resposta_correrta - BASE;
+    return {pergunta: p.pergunta, acertou: respostas[i] === certa, correta: p.opcoes[certa], explicacao: p.explicacao};
+  });
   res.json({ acertos: detalhes.filter(d => d.acertou).length, total: perguntas.length, detalhes });
 }));
 
